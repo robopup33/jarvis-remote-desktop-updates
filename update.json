@@ -1,0 +1,7 @@
+{
+  "version": "0.3.9",
+  "url": "https://raw.githubusercontent.com/robopup33/jarvis-remote-desktop-updates/main/START-HERE-remote-desktop.bat",
+  "sha256": "bef628a998ef1ab5f1212cc5df0c3ea02d74e7d2b3e085a8684feebcac8043e1",
+  "release_notes": "Fix connection dropping every ~minute on slow tunnel: frame sends resume after socket timeouts instead of killing the session; keepalive pings both directions every 10s; aggressive TCP keepalive; transparent auto-reconnect with backoff and deduped input retry so control continues after a drop",
+  "signature": "e03a77f4aca12de7269b1ea7c41317e35e0a99ab5816fae19edc52fb6bca5bfe2bd3cbd2119a774d4bb7c50954aa32e50364ce3efc762f962492d37e4e7e640f"
+}
