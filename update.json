@@ -1,7 +1,7 @@
 {
-  "version": "0.3.10",
+  "version": "0.3.11",
   "url": "https://raw.githubusercontent.com/robopup33/jarvis-remote-desktop-updates/main/START-HERE-remote-desktop.bat",
-  "sha256": "055f11c1b50c7eff541c45fb0ab218df3664d9c0ed2ad6859491cf250869ed58",
-  "release_notes": "v0.3.10 weak-data connection hardening: auth/handshake reads now have deadlines so half-open tunnels cannot hang connect forever; stale-viewer kick force-closes and cannot clobber the new session; ping/frame/stream requests resend and wait longer on mobile data; screenshot falls back to newest cached frame instead of failing; auto-reconnect retries twice over 60s with faster inner attempts; input ack resend spaced for slow links",
-  "signature": "bf8103292f01e2b228eb675db484ecf33ee1af56a6acf3741eb149d971434f257d4ce0df5edc645ef29b7bf489906d44b4b39be77260a5fe215e79a7f5b3120d"
+  "sha256": "58ec0befb24df85a3b877fed149915aa4baf555fd9a6196c36114150f5c42f9f",
+  "release_notes": "Real update popup dialog (Update now / Postpone 1.5h snooze) instead of easily-missed tray toast; every update check outcome logged visibly; GitHub update token option removed (public repo needs none); install failure popup with Retry/Postpone. Install: download replaces old .bat (kept as .bak), host restarts, container password prompt as usual.",
+  "signature": "5d8a157d312dbb43f69c8cba80f3939b2e1a1ebdb1310b51c3040c3921ac62ebf0ccefff1cf8f4f53131734c13d651ebf5d819ee082fe07795eeb8a3552d6306"
 }
