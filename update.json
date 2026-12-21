@@ -1,7 +1,7 @@
 {
-  "version": "0.3.11",
+  "version": "0.3.12",
   "url": "https://raw.githubusercontent.com/robopup33/jarvis-remote-desktop-updates/main/START-HERE-remote-desktop.bat",
-  "sha256": "58ec0befb24df85a3b877fed149915aa4baf555fd9a6196c36114150f5c42f9f",
-  "release_notes": "Real update popup dialog (Update now / Postpone 1.5h snooze) instead of easily-missed tray toast; every update check outcome logged visibly; GitHub update token option removed (public repo needs none); install failure popup with Retry/Postpone. Install: download replaces old .bat (kept as .bak), host restarts, container password prompt as usual.",
-  "signature": "5d8a157d312dbb43f69c8cba80f3939b2e1a1ebdb1310b51c3040c3921ac62ebf0ccefff1cf8f4f53131734c13d651ebf5d819ee082fe07795eeb8a3552d6306"
+  "sha256": "97ef9cc768ab475b1a1e6929aaa8a38f0c861280b5c6d194d015f61271b0543d",
+  "release_notes": "Quiet notifications: connect/disconnect toasts debounced (only stable connections, silent reconnects, max one of each per 3 minutes) instead of spamming on a flappy link. Ding hunt: removed the beep on every notification, MessageBox icon sounds, modal dialogs that ding when clicked (rotate key is now an inline two-click confirm), focus-stealing popups, readonly-field keypress bells, and the startup toast. Every dialog closes with X or Escape (guest approval X = deny). Tray Settings > Connection notifications mutes connection toasts entirely.",
+  "signature": "00951e6cae70e99420268fc38d02b63d2937bf30e14cc695b7e8be2898aa254f34c2e8ba0eb5bf0fc3c5a3286e928cb48e65d07f38ce0423a6554a9bf6ff8701"
 }
