@@ -1,7 +1,7 @@
 {
-  "version": "0.3.9",
+  "version": "0.3.10",
   "url": "https://raw.githubusercontent.com/robopup33/jarvis-remote-desktop-updates/main/START-HERE-remote-desktop.bat",
-  "sha256": "bef628a998ef1ab5f1212cc5df0c3ea02d74e7d2b3e085a8684feebcac8043e1",
-  "release_notes": "Fix connection dropping every ~minute on slow tunnel: frame sends resume after socket timeouts instead of killing the session; keepalive pings both directions every 10s; aggressive TCP keepalive; transparent auto-reconnect with backoff and deduped input retry so control continues after a drop",
-  "signature": "e03a77f4aca12de7269b1ea7c41317e35e0a99ab5816fae19edc52fb6bca5bfe2bd3cbd2119a774d4bb7c50954aa32e50364ce3efc762f962492d37e4e7e640f"
+  "sha256": "055f11c1b50c7eff541c45fb0ab218df3664d9c0ed2ad6859491cf250869ed58",
+  "release_notes": "v0.3.10 weak-data connection hardening: auth/handshake reads now have deadlines so half-open tunnels cannot hang connect forever; stale-viewer kick force-closes and cannot clobber the new session; ping/frame/stream requests resend and wait longer on mobile data; screenshot falls back to newest cached frame instead of failing; auto-reconnect retries twice over 60s with faster inner attempts; input ack resend spaced for slow links",
+  "signature": "bf8103292f01e2b228eb675db484ecf33ee1af56a6acf3741eb149d971434f257d4ce0df5edc645ef29b7bf489906d44b4b39be77260a5fe215e79a7f5b3120d"
 }
