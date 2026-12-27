@@ -1,7 +1,7 @@
 {
-  "version": "0.3.15",
+  "version": "0.3.16",
   "url": "https://raw.githubusercontent.com/robopup33/jarvis-remote-desktop-updates/main/START-HERE-remote-desktop.bat",
-  "sha256": "7d3949c3f07d99a2d53f2bf59a1bc459654dbc831d81ab3aa9a407ead13ec021",
-  "release_notes": "v0.3.15: Persona select Jarvis/Zora (tray Settings radios or authenticated set_persona/set_settings, persisted) - connect/disconnect toasts, settings-changed toast and log, notification/popup default title, tray title and viewer logs now say the current persona (e.g. Zora connected / Zora disconnected / Zora changed settings on the computer) instead of always Jarvis. Background commands API (authenticated owner session only, never guests, owner tray toggle, blocked while paused, logged, seq-deduped, no arbitrary shell): do almost everything without UI clicks - open_url/open_path/open_app allowlist incl Phone Link/open_settings, close_app/kill_process, window list/focus/minimize/maximize/restore/close, lock, power sleep/hibernate/shutdown/restart/logoff, media/volume/brightness/speak/beep, system/process/disk/battery/network/wifi/installed-apps/services/tasks/printers info, ping/flush_dns, user-folder file ops (list/read/write/mkdir/rename/copy/move/delete-to-recycle/empty bin/wallpaper) and clipboard; dangerous actions require confirm=true. UI mouse/keyboard remains fallback. Signed verification unchanged and mandatory.",
-  "signature": "9243427afc795da3a72179905e965e7a855bd4887ec11024b776e0070fa8d757d3211b57b2f592cc7dda8d09bcb7f2e66232dc4aad78c2c7abc9470f42f64d0a"
+  "sha256": "0209a26aec5ab7ab95354e516dbd01d9306d6047140d85b5db547870e1432e9c",
+  "release_notes": "v0.3.16 Desktop Guard all-in-one, presence-only: camera whole-frame motion + generic door-sound transient detection locally, habit counts by hour, please-verify prompt, Windows Hello fingerprint/PIN via Microsoft API if available, no verify in 15s locks Windows + local alert (HTTPS alert only if owner configures), retry on Windows lock screen. NO face recognition/training, NO photo-vs-live, NO fullscreen takeover, NO custom fingerprint capture. Guard OFF by default, owner tray toggle. Camera needs optional OpenCV installed separately, otherwise sound-only.",
+  "signature": "d406130d6c4a96af11a88571a2c0722c10c3ad1d39fd8aa5ff8340ef2fc2e714538c6703d27f510ff8db5b066437e49cb5532a5edd2b8ae34fa943c1c51c2005"
 }
