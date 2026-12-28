@@ -261,6 +261,34 @@ task Brayden asked for need no extra confirmation.
   strategy, and slower-paced games are fine; twitch shooters will not
   feel local.
 
+## v0.3.24 staged guard installs (Dec 27 9:35pm Kokoro WinError 5)
+
+The setup wizard showed Kokoro FAILED: `PermissionError
+[WinError 5] Access is denied` unlinking
+`packages/numpy/linalg/_umath_linalg...pyd`. pip
+`--upgrade --target packages` was trying to reinstall the same
+numpy 2.1.3 that the guard sensor child (cv2) / host capture
+already had loaded, and Windows will not delete a loaded .pyd.
+
+- **Staging installs.** pip now installs each guard package into
+  `packages/.install-staging/<id>` (fresh, nothing in use), then
+  files merge into `packages/`. pip never touches the live
+  folder, so it can never unlink an in-use file.
+- **Compatible numpy is kept.** If numpy >=2.0.2,<3 is already
+  installed, the merge skips the staged numpy entirely -- never
+  deleted, never reinstalled. Identical files are skipped too.
+- **Locked files swap on restart.** Anything still locked at
+  merge time is queued in `packages/.pending-package-swap.json`
+  and swapped in on the next host/wizard start, before guard
+  sensors load cv2/numpy. Try again also retries the swap first.
+- **Sensors suspended during setup.** The tray stops the guard
+  sensor child while the wizard runs and resumes it after, so
+  its loaded .pyd files cannot block installs.
+- Setup version bumped to 4, so the wizard re-runs once after
+  updating and re-offers the Kokoro install. On the v0.3.23
+  failure page, choose **Continue** (not Try again -- the old
+  build will fail the same way), update, then run setup.
+
 ## v0.3.23 crash fix (Dec 27: host died ~1s after tray shown)
 
 Evidence from the Dell: host v0.3.22 started, tray icon verified,
@@ -318,7 +346,7 @@ that wizard/sensing until restart. Config edits made in tray
 Settings while the wizard child is open can be overwritten by the
 wizard's save (host reloads after it exits).
 
-## Desktop Guard (v0.3.23, presence-only, OFF by default)
+## Desktop Guard (v0.3.24, presence-only, OFF by default)
 
 Owner tray toggle only: tray menu **Desktop Guard (presence
 only): off/ON**, **Desktop Guard setup…**, or Settings ▸ Desktop
