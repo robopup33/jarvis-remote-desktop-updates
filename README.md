@@ -261,7 +261,64 @@ task Brayden asked for need no extra confirmation.
   strategy, and slower-paced games are fine; twitch shooters will not
   feel local.
 
-## Desktop Guard (v0.3.21, presence-only, OFF by default)
+## v0.3.23 crash fix (Dec 27: host died ~1s after tray shown)
+
+Evidence from the Dell: host v0.3.22 started, tray icon verified,
+then died about a second later — `host-fault.log` showed a Windows
+fatal access violation, main thread in the pystray loop, guard
+thread inside OpenCV `cap.set`, first-run wizard opening. Wizard
+native dialogs, OpenCV camera, microphone and tray were all native
+code in **one process**, so any one native crash killed the host.
+v0.3.23 isolates them (same pattern as the Kokoro child):
+
+- **Wizard in a child process.** The tray spawns
+  `python -m remote_desktop.guard_setup --wizard-child` with the
+  config/packages paths; the child loads/saves `host_config.json`
+  itself and the host reloads config when it exits. A wizard crash
+  is logged with its exit code and the host stays up. Pages,
+  Back/Next/Cancel NVDA labels, installs and progress are unchanged;
+  still no auto-read TTS narration.
+- **Guard sensors in a child process.** Camera (OpenCV) and mic
+  (PyAudioWPatch) run in `python -m remote_desktop.guard
+  --sensor-child`, sending motion/sound events + status to the host
+  as JSON lines. The host process never imports cv2/PyAudioWPatch
+  (WASAPI loopback audio is a child too). Countdown overlay,
+  Kokoro George speech, Windows Hello and lock stay in the host.
+  A sensor-child crash is logged and restarted with backoff;
+  repeated rapid crashes fall back to **sound-only** sensing
+  (toggle the guard off/on to retry the camera). Presence-only,
+  30s verify, circular overlay and Hello-success-cancels are
+  unchanged.
+- **Full ctypes signatures.** Every Win32 call in `dialogs.py`
+  (user32/kernel32/comctl32/gdi32, incl. TaskDialogIndirect,
+  CreateActCtxW/Activate/Deactivate/Release, CreateWindowExW,
+  DefWindowProcW, message pump, progress/countdown windows) now
+  has exact 64-bit `argtypes`/`restype`; before, handle values
+  could be truncated to 32 bits on the way in and out. The Hello
+  COM path in `guard.py` got the same treatment.
+- **Supervisor.** The detached process is now a supervisor that
+  spawns the tray host as its child and restarts it on a crash
+  (native 0xC0000005 or any unexpected nonzero) with backoff
+  (1/2/5/10/20/30s), at most 10 restarts in 10 minutes, then a
+  visible console + log instead of a crash loop. It never restarts
+  after owner **Stop/Exit** (exit marker + clean exit) or after an
+  update install relaunches the new .bat. `host.pid` still holds
+  the host child's pid; launcher pid/port/tray verification is
+  unchanged.
+- **Token out of the log.** The session token is no longer written
+  to `host.log` (TeeLog redacts it in print and file alike, since
+  detached stdout redirects into the log). The launcher terminal
+  and tray "Show URL and key…" still show it to the owner.
+
+Limits: this is still untested on the Dell until run there. If the
+host itself (tray/capture/input native code) crashes, the
+supervisor brings it back, but a crash during an active viewer
+session drops that session. A wizard/sensor child crash loses only
+that wizard/sensing until restart. Config edits made in tray
+Settings while the wizard child is open can be overwritten by the
+wizard's save (host reloads after it exits).
+
+## Desktop Guard (v0.3.23, presence-only, OFF by default)
 
 Owner tray toggle only: tray menu **Desktop Guard (presence
 only): off/ON**, **Desktop Guard setup…**, or Settings ▸ Desktop
