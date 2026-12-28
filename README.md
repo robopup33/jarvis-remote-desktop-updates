@@ -452,7 +452,10 @@ Setup notes / honest limits:
 - **Installing:** popup "Update now" (or tray "Install update vX…",
   which opens the same popup). The host downloads and hash-verifies
   the new .bat, stops
-  cleanly, replaces the old .bat (kept as `.bat.bak`), dismounts the
+  cleanly, replaces the old .bat (older update copies --
+  `.bak`, `.download`, numbered ` (1)` copies, old launcher
+  names -- are deleted so only one .bat remains; the same
+  cleanup also runs at every host startup), dismounts the
   container, and launches the new .bat — which prompts for the
   container password as usual. Container, enrollment, persistent key,
   and settings are reused.
