@@ -261,7 +261,7 @@ task Brayden asked for need no extra confirmation.
   strategy, and slower-paced games are fine; twitch shooters will not
   feel local.
 
-## Desktop Guard (v0.3.20, presence-only, OFF by default)
+## Desktop Guard (v0.3.21, presence-only, OFF by default)
 
 Owner tray toggle only: tray menu **Desktop Guard (presence
 only): off/ON**, **Desktop Guard setup…**, or Settings ▸ Desktop
@@ -278,11 +278,15 @@ Windows Hello binding — installed or missing, in words), step 3 **install
 missing** with your consent — each allowlisted package installs
 separately into the encrypted container `packages/` folder
 (`pip --target`, no admin rights, no password collected) with a
-live native **progress dialog (step + percent) spoken aloud** as
-steps start and finish — step 4 Windows Hello (opens Windows
+live native **progress dialog (step + percent)** — NVDA reads
+dialogs/progress; there is **no auto-read TTS narration** of
+wizard dialogs (v0.3.21, it echoed NVDA). Every wizard page has
+**Back / Next / Cancel** buttons with real labels (never
+Yes/No relabelling; TaskDialog with comctl32-v6 activation
+context, labeled-button native dialog as fallback) — step 4 Windows Hello (opens Windows
 Settings sign-in options if fingerprint/PIN is not set up; you
 type any password there yourself), step 5 summary with
-**Retry install / Continue sound-only** on failure and
+**Try again / Continue** on failure and
 **Enable guard now / Leave guard off**. Cancel/Esc does not mark
 setup done, so it offers again next run. A failed install never
 breaks the host: the guard runs sound-only (no OpenCV),
@@ -309,13 +313,21 @@ under, much quicker ringing at 3 and under, final lock tone at
 zero; beeps are generated WAV tones played through the default
 audio device at full volume, not the often-silent system Beep).
 **Voice: Kokoro TTS George (British male, `bm_george` — not the
-standard SAPI George/David).** v0.3.20: the setup wizard detects
+standard SAPI George/David).** v0.3.21: the setup wizard detects
 Kokoro and, with consent, installs it **before the guard starts**
-— the `kokoro` package from PyPI plus the official
-`hexgrad/Kokoro-82M` model + `bm_george` voice from HuggingFace,
-each file SHA-256 pinned/verified, into the container
-(`packages/kokoro-model`); turning the guard on with Kokoro
-missing re-opens the wizard. If install fails, SAPI Microsoft
+— the **`kokoro-onnx`** package from PyPI (numpy pinned to the
+host `numpy==2.1.3` in the same resolution) plus the Kokoro
+fp16 ONNX model + voices pack (`bm_george`) from the
+kokoro-onnx GitHub release, each file SHA-256 pinned/verified,
+into the container (`packages/kokoro-model`); turning the guard
+on with Kokoro missing re-opens the wizard. (The PyTorch
+`kokoro` package used in v0.3.20 needs Python <3.13, so pip
+backtracked to numpy==1.26.4 releases conflicting with the host
+numpy/OpenCV — the Dec 27 install failure — and torch would not
+fit the 1.5 GB container. Stale torch/kokoro leftovers from
+that attempt are cleaned from the container packages folder,
+free space is checked first, and failures show a plain
+actionable reason with **Try again**.) If install fails, SAPI Microsoft
 George/David is the labelled fallback and `guard_status` says
 which is ready.
 The **Windows Hello** prompt (fingerprint or PIN, via the
